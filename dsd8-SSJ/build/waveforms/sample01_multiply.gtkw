@@ -1,0 +1,26 @@
+[*] GTKWave Analyzer v3.3.116
+[dumpfile] "build/waveforms/sample01_multiply.vcd"
+[savefile] "sample01_multiply.gtkw"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+[treeopen] tb_dsd8.
+[sst_width] 240
+[signals_width] 180
+[zoom] 1.0
+@28
+tb_dsd8.clk
+tb_dsd8.rst_n
+tb_dsd8.halted
+tb_dsd8.imem_addr
+tb_dsd8.imem_data
+tb_dsd8.retire
+tb_dsd8.retire_pc
+tb_dsd8.retire_ir
+tb_dsd8.retire_rf_we
+tb_dsd8.retire_rf_addr
+tb_dsd8.retire_rf_data
+tb_dsd8.retire_mem_we
+tb_dsd8.retire_mem_addr
+tb_dsd8.retire_mem_data
+tb_dsd8.retire_flags
