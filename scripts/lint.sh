@@ -18,4 +18,5 @@ fi
 
 echo "Linting rtl/*.v with: verilator --lint-only -Wall"
 verilator --lint-only -Wall --top-module dsd8_top rtl/*.v
+verilator --lint-only -Wall --top-module dsd8_debug_top rtl/*.v
 echo "lint: clean"
