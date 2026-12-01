@@ -61,7 +61,7 @@ module io_bus (
     end
 
     assign io_rdata = is_periph ? periph_rdata : local_rdata;
-    assign io_ready = is_periph ? periph_ready : 1'b1;
+    assign io_ready = !(io_rd || io_wr) || !is_periph || periph_ready;
 
     always @(posedge clk) begin
         if (!rst_n) begin

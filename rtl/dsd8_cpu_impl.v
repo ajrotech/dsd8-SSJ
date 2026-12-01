@@ -95,7 +95,7 @@ module dsd8_cpu_impl (
     wire [2:0] trace_read_addr = trace_write_ptr - 3'd1 - debug_trace_index;
     integer debug_index;
 
-    assign run_allowed = !debug_stopped && !breakpoint_hit;
+    assign run_allowed = !debug_halt_sync && !debug_stopped && !breakpoint_hit;
     assign execution_enable = rst_n && run_allowed;
     assign rf_we = cu_rf_we && execution_enable &&
                    !(opcode == 4'hE && io_dir);
@@ -182,7 +182,7 @@ module dsd8_cpu_impl (
         .clk       (clk),
         .rst_n     (rst_n),
         .opcode    (cu_opcode),
-        .cond      (cond),
+        .cond      ((opcode == 4'hE) ? {2'b00, io_dir} : cond),
         .flags     (flags),
         .io_ready  (effective_io_ready),
         .pc_en     (cu_pc_en),
