@@ -89,22 +89,26 @@ module dsd8_top (
     wire [7:0]  seg_enable;
 
     // ---- Debugger signals ----
-    wire [2:0]  debug_state;
+    wire [2:0]  unused_debug_state;
+    wire [7:0]  unused_periph_port;
+    wire [7:0]  unused_periph_wdata;
+    wire        unused_periph_rd;
+    wire        unused_periph_wr;
     wire        dbg_paused;
     wire        dbg_bp_hit;
     wire [7:0]  inspect_data;
 
     // ---- Trace buffer inspection signals ----
-    wire [8:0]  hist_pc;
-    wire [15:0] hist_ir;
-    wire        hist_rf_we;
-    wire [2:0]  hist_rf_addr;
-    wire [7:0]  hist_rf_data;
-    wire        hist_mem_we;
-    wire [7:0]  hist_mem_addr;
-    wire [7:0]  hist_mem_data;
-    wire [3:0]  hist_flags;
-    wire [4:0]  trace_valid_count;
+    wire [8:0]  unused_hist_pc;
+    wire [15:0] unused_hist_ir;
+    wire        unused_hist_rf_we;
+    wire [2:0]  unused_hist_rf_addr;
+    wire [7:0]  unused_hist_rf_data;
+    wire        unused_hist_mem_we;
+    wire [7:0]  unused_hist_mem_addr;
+    wire [7:0]  unused_hist_mem_data;
+    wire [3:0]  unused_hist_flags;
+    wire [4:0]  unused_trace_valid_count;
 
     assign halted = cpu_halted;
 
@@ -155,11 +159,11 @@ module dsd8_top (
         .leds          (bus_leds),
         .seg_value     (seg_value),
         .seg_enable    (seg_enable),
-        .periph_port   (),
-        .periph_wdata  (),
+        .periph_port   (unused_periph_port),
+        .periph_wdata  (unused_periph_wdata),
         .periph_rdata  (8'h00),
-        .periph_rd     (),
-        .periph_wr     (),
+        .periph_rd     (unused_periph_rd),
+        .periph_wr     (unused_periph_wr),
         .periph_ready  (1'b1)
     );
 
@@ -185,7 +189,7 @@ module dsd8_top (
         .retire_flags    (retire_flags),
         .bus_io_ready    (bus_io_ready),
         .cpu_io_ready    (cpu_io_ready),
-        .debug_state     (debug_state),
+        .debug_state     (unused_debug_state),
         .dbg_paused      (dbg_paused),
         .dbg_bp_hit      (dbg_bp_hit),
         .inspect_sel     (inspect_sel),
@@ -208,16 +212,16 @@ module dsd8_top (
         .retire_mem_data (retire_mem_data),
         .retire_flags    (retire_flags),
         .read_slot       (trace_read_slot),
-        .hist_pc         (hist_pc),
-        .hist_ir         (hist_ir),
-        .hist_rf_we      (hist_rf_we),
-        .hist_rf_addr    (hist_rf_addr),
-        .hist_rf_data    (hist_rf_data),
-        .hist_mem_we     (hist_mem_we),
-        .hist_mem_addr   (hist_mem_addr),
-        .hist_mem_data   (hist_mem_data),
-        .hist_flags      (hist_flags),
-        .valid_count     (trace_valid_count)
+        .hist_pc         (unused_hist_pc),
+        .hist_ir         (unused_hist_ir),
+        .hist_rf_we      (unused_hist_rf_we),
+        .hist_rf_addr    (unused_hist_rf_addr),
+        .hist_rf_data    (unused_hist_rf_data),
+        .hist_mem_we     (unused_hist_mem_we),
+        .hist_mem_addr   (unused_hist_mem_addr),
+        .hist_mem_data   (unused_hist_mem_data),
+        .hist_flags      (unused_hist_flags),
+        .valid_count     (unused_trace_valid_count)
     );
 
     // ---- LED Multiplexing ----
@@ -228,7 +232,8 @@ module dsd8_top (
 
     // ---- Seven-Segment Display Multiplexing ----
     wire [7:0] active_seg_val = (!debug_en) ? seg_value : inspect_data;
-    wire [7:0] active_seg_en  = (!debug_en) ? seg_enable : 8'h03; // digits 0 and 1 active in debug
+    wire [3:0] active_seg_en  = (!debug_en) ? seg_enable[3:0] : 4'h3; // digits 0 and 1 active in debug
+    wire [3:0] unused_seg_enable_upper = seg_enable[7:4];
 
     reg [17:0] refresh_counter;
     always @(posedge clk) begin

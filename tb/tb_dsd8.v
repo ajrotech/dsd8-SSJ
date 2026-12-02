@@ -9,10 +9,9 @@
 // with the instructor, not patching locally, since everyone is graded
 // against the same harness.
 //
-// Two parameters are overridden per test run from the command line
-// (see scripts/run_conformance.py), rather than hardcoded here:
-//   -Ptb_dsd8.imem.IMAGE=\"path/to/test.hex\"
-//   -Ptb_dsd8.TRACE_FILE=\"path/to/dut.trace\"
+// The image and trace path may be provided as simulator plusargs by
+// scripts/run_conformance.py:
+//   +IMAGE=path/to/test.hex +TRACE=path/to/dut.trace +VCD=path/to/test.vcd
 //
 // NOTE on io_bus: Section 7.1 freezes dsd8_cpu's six io_* signals, but
 // this template was built without the exact frozen port list for
@@ -63,6 +62,8 @@ module tb_dsd8;
     integer f;
     integer seq;
     integer cycle_count;
+    reg [1023:0] trace_path;
+    reg [1023:0] vcd_path;
 
     // ---- clock: 10ns period ----
     initial clk = 1'b0;
@@ -102,7 +103,7 @@ module tb_dsd8;
         .retire_flags    (retire_flags)
     );
 
-    // instance name "imem" -- run_conformance.py overrides IMAGE with -P
+    // IMAGE is selected by the +IMAGE runtime argument when supplied.
     instr_memory imem (
         .clk  (clk),
         .addr (imem_addr),
@@ -146,8 +147,21 @@ module tb_dsd8;
 
     // ---- trace writer: exactly the fragment from Section 8.3 ----
     initial begin
-        f = $fopen(TRACE_FILE, "w");
+        trace_path = TRACE_FILE;
+        if (!$value$plusargs("TRACE=%s", trace_path)) trace_path = TRACE_FILE;
+        f = $fopen(trace_path, "w");
+        if (f == 0) begin
+            $display("tb_dsd8: ERROR -- cannot open trace output %0s", trace_path);
+            $finish;
+        end
         seq = 1;
+    end
+
+    initial begin
+        if ($value$plusargs("VCD=%s", vcd_path)) begin
+            $dumpfile(vcd_path);
+            $dumpvars(0, tb_dsd8);
+        end
     end
 
     always @(posedge clk) begin

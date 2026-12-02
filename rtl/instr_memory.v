@@ -1,9 +1,10 @@
 // instr_memory.v -- 512 x 16 read-only memory, loaded by $readmemh
+// Optional +IMAGE=<path> runtime argument overrides the IMAGE parameter.
 // Owner: member A
 // Spec: Section 5.4. Port list is FROZEN.
 
 module instr_memory #(
-    parameter IMAGE = "program.hex"
+    parameter [1023:0] IMAGE = "program.hex"
 ) (
     input  wire       clk,
     input  wire [8:0] addr,
@@ -11,9 +12,12 @@ module instr_memory #(
 );
 
     reg [15:0] mem [0:511];
+    reg [1023:0] image_file;
 
     initial begin
-        $readmemh(IMAGE, mem);
+        image_file = IMAGE;
+        if (!$value$plusargs("IMAGE=%s", image_file)) image_file = IMAGE;
+        $readmemh(image_file, mem);
     end
 
     // Section 2.4 (R4): read-only, not writable by any instruction.

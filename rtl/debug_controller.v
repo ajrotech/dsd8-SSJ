@@ -141,6 +141,8 @@ module debug_controller (
         end
     end
 
+    wire [8:0] unused_retire_upper = {retire_pc[8], retire_ir[15:8]};
+
     // ---- Architectural State Inspection Mux ----
     always @(*) begin
         case (inspect_sel)

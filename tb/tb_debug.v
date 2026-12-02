@@ -348,6 +348,7 @@ module tb_debug;
         // Match BP PC
         @(posedge clk);
         dc_imem_addr <= 9'h00A;
+        @(posedge clk);
         #1;
         if (dc_debug_state !== 3'b100 || dc_dbg_bp_hit !== 1'b1 || dc_cpu_io_ready !== 1'b0) begin
             $display("  FAIL: expected BP_HIT state (state=4 bp_hit=1 cpu_io_ready=0), got state=%b hit=%b ready=%b",
