@@ -29,6 +29,23 @@ module dsd8_top (
     wire [7:0]  seg_value;
     wire [7:0]  seg_enable;
 
+    // The board wrapper leaves trace and external peripheral outputs unused.
+    wire         unused_retire;
+    wire [8:0]   unused_retire_pc;
+    wire [15:0]  unused_retire_ir;
+    wire         unused_retire_rf_we;
+    wire [2:0]   unused_retire_rf_addr;
+    wire [7:0]   unused_retire_rf_data;
+    wire         unused_retire_mem_we;
+    wire [7:0]   unused_retire_mem_addr;
+    wire [7:0]   unused_retire_mem_data;
+    wire [3:0]   unused_retire_flags;
+    wire [7:0]   unused_periph_port;
+    wire [7:0]   unused_periph_wdata;
+    wire         unused_periph_rd;
+    wire         unused_periph_wr;
+    wire [3:0]   unused_seg_enable_upper = seg_enable[7:4];
+
     // ---- Instruction Memory ----
     instr_memory u_imem (
         .clk  (clk),
@@ -49,16 +66,16 @@ module dsd8_top (
         .io_wr           (io_wr),
         .io_ready        (io_ready),
         .halted          (halted),
-        .retire          (),
-        .retire_pc       (),
-        .retire_ir       (),
-        .retire_rf_we    (),
-        .retire_rf_addr  (),
-        .retire_rf_data  (),
-        .retire_mem_we   (),
-        .retire_mem_addr (),
-        .retire_mem_data (),
-        .retire_flags    ()
+        .retire          (unused_retire),
+        .retire_pc       (unused_retire_pc),
+        .retire_ir       (unused_retire_ir),
+        .retire_rf_we    (unused_retire_rf_we),
+        .retire_rf_addr  (unused_retire_rf_addr),
+        .retire_rf_data  (unused_retire_rf_data),
+        .retire_mem_we   (unused_retire_mem_we),
+        .retire_mem_addr (unused_retire_mem_addr),
+        .retire_mem_data (unused_retire_mem_data),
+        .retire_flags    (unused_retire_flags)
     );
 
     // ---- I/O Bus ----
@@ -76,11 +93,11 @@ module dsd8_top (
         .leds          (leds),
         .seg_value     (seg_value),
         .seg_enable    (seg_enable),
-        .periph_port   (),
-        .periph_wdata  (),
+        .periph_port   (unused_periph_port),
+        .periph_wdata  (unused_periph_wdata),
         .periph_rdata  (8'h00),
-        .periph_rd     (),
-        .periph_wr     (),
+        .periph_rd     (unused_periph_rd),
+        .periph_wr     (unused_periph_wr),
         .periph_ready  (1'b1)
     );
 

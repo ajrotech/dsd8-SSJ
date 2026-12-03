@@ -17,5 +17,6 @@ if ! command -v verilator >/dev/null 2>&1; then
 fi
 
 echo "Linting rtl/*.v with: verilator --lint-only -Wall"
-verilator --lint-only -Wall --top-module dsd8_top rtl/*.v
+verilator --lint-only -Wall --timescale 1ns/1ps --top-module dsd8_top rtl/*.v
+verilator --lint-only -Wall --timescale 1ns/1ps --top-module dsd8_debug_top rtl/*.v
 echo "lint: clean"
